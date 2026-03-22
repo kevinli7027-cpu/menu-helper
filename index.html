@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabelog 菜单分类与识别规则初版</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Tabelog-inspired Category Library · Free Static MVP</div>
+        <h1>日本餐厅菜单分类与识别规则网页初版</h1>
+        <p class="hero-copy">
+          基于 Tabelog 常见料理ジャンル整理的菜单分类库。支持图片 OCR、本地文本解析、自动判定大类，
+          并展示每个分类需要识别与介绍的重点字段，适合先分享使用、再持续优化。
+        </p>
+      </div>
+      <div class="hero-note card">
+        <div class="label">当前版本</div>
+        <ul>
+          <li>免费静态网页，可直接上 GitHub Pages</li>
+          <li>浏览器本地 OCR，不依赖付费 AI API</li>
+          <li>适合清晰印刷菜单，复杂手写/反光菜单准确率有限</li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar card">
+        <div class="sidebar-top">
+          <h2>分类库</h2>
+          <input id="categorySearch" type="search" placeholder="搜索分类 / 关键词" />
+        </div>
+        <div id="categoryCount" class="small muted"></div>
+        <div id="categoryList" class="category-list"></div>
+      </aside>
+
+      <section class="workspace">
+        <div class="card controls">
+          <div class="controls-grid">
+            <div>
+              <h2>Step 1 · 输入菜单</h2>
+              <label class="label">上传菜单图片</label>
+              <input id="imageInput" type="file" accept="image/*" />
+              <div class="button-row">
+                <button id="ocrBtn">OCR 识别图片</button>
+                <button id="demoBtn" class="secondary">Load Demo</button>
+              </div>
+              <div id="ocrStatus" class="small muted"></div>
+            </div>
+            <div>
+              <h2>Step 2 · 分析方式</h2>
+              <label class="label">分类模式</label>
+              <select id="modeSelect">
+                <option value="auto">自动判定分类</option>
+              </select>
+              <div class="button-row">
+                <button id="analyzeBtn">分析菜单文本</button>
+                <button id="clearBtn" class="secondary">清空</button>
+              </div>
+              <div class="small muted">
+                没有图片也可以直接在下方粘贴 OCR 文本 / 菜单文本进行测试。
+              </div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <label class="label">菜单文本 / OCR 文本</label>
+          <textarea id="menuText" placeholder="把菜单 OCR 文本或菜单内容粘贴到这里，支持日文原文测试..."></textarea>
+        </div>
+
+        <div class="grid-two">
+          <section class="card">
+            <div class="section-head">
+              <h2>分类判定结果</h2>
+              <span id="selectedCategoryBadge" class="pill">未选择</span>
+            </div>
+            <div id="rankingList" class="ranking-list"></div>
+          </section>
+
+          <section class="card">
+            <div class="section-head">
+              <h2>推荐输出字段</h2>
+              <button id="copySchemaBtn" class="secondary small-btn">复制字段清单</button>
+            </div>
+            <pre id="schemaPreview" class="code-box"></pre>
+          </section>
+        </div>
+
+        <section class="card" id="categoryDetailCard">
+          <div class="section-head">
+            <h2>分类详情</h2>
+            <div class="small muted">自动判定后会展示该分类菜单应识别与说明的重点。</div>
+          </div>
+          <div id="categoryDetail"></div>
+        </section>
+
+        <div class="grid-two">
+          <section class="card">
+            <div class="section-head">
+              <h2>候选菜单行</h2>
+              <div class="small muted">从 OCR / 文本中提取的候选菜名行</div>
+            </div>
+            <div id="candidateLines"></div>
+          </section>
+
+          <section class="card">
+            <div class="section-head">
+              <h2>结构化测试输出</h2>
+              <button id="copyJsonBtn" class="secondary small-btn">复制 JSON</button>
+            </div>
+            <pre id="resultJson" class="code-box"></pre>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer muted small">
+      说明：本页使用浏览器端 OCR 与规则解析，不依赖付费 AI。当前分类库为 Tabelog 主流大类启发式 MVP，适合先上线测试与持续补充规则。
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
